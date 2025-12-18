@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>CyberStats - Киберспортивная статистика</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<nav>
+    <div class="container">
+        <a href="#" class="nav-link active" data-page="home">Главная</a>
+        <a href="#" class="nav-link" data-page="tournaments">Турниры</a>
+        <a href="#" class="nav-link" data-page="teams">Команды</a>
+        <a href="#" class="nav-link" data-page="players">Игроки</a>
+    </div>
+</nav>
+
+<main class="container">
+    <!-- Главная -->
+    <div id="home" class="page active">
+        <h1 class="page-title">Киберспортивная статистика</h1>
+        <div class="welcome-section">
+            <p>Аналитика и статистика профессиональных киберспортивных команд и игроков</p>
+        </div>
+
+        <div class="games-grid" id="games-grid">
+            <!-- Карточки игр будут загружены через JavaScript -->
+        </div>
+    </div>
+
+    <!-- Турниры -->
+    <div id="tournaments" class="page">
+        <h1 class="page-title">Серии турниров</h1>
+
+        <div class="filters">
+            <div class="filter-group">
+                <label for="tournament-game-filter">Игра</label>
+                <select id="tournament-game-filter">
+                    <option value="csgo">CS2</option>
+                    <option value="lol">League of Legends</option>
+                    <option value="dota2">Dota 2</option>
+                    <option value="valorant">Valorant</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="tournament-region-filter">Регион</label>
+                <select id="tournament-region-filter">
+                    <option value="all">Все регионы</option>
+                    <option value="ASIA">Азия</option>
+                    <option value="EEU">Восточная Европа</option>
+                    <option value="ME">Ближний Восток</option>
+                    <option value="NA">Северная Америка</option>
+                    <option value="OCE">Океания</option>
+                    <option value="SA">Южная Америка</option>
+                    <option value="WEU">Западная Европа</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="tournament-status-filter">Статус</label>
+                <select id="tournament-status-filter">
+                    <option value="all">Все статусы</option>
+                    <option value="running">Текущие</option>
+                    <option value="upcoming">Предстоящие</option>
+                    <option value="past">Завершенные</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="tournaments-list"></div>
+    </div>
+
+    <!-- Команды -->
+    <div id="teams" class="page">
+        <h1 class="page-title">Команды</h1>
+
+        <div class="filters">
+            <div class="filter-group">
+                <label for="team-game-filter">Игра</label>
+                <select id="team-game-filter">
+                    <option value="csgo">CS2</option>
+                    <option value="lol">League of Legends</option>
+                    <option value="dota2">Dota 2</option>
+                    <option value="valorant">Valorant</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="teams-list"></div>
+    </div>
+
+    <!-- Игроки -->
+    <div id="players" class="page">
+        <h1 class="page-title">Игроки</h1>
+
+        <div class="filters">
+            <div class="filter-group">
+                <label for="player-game-filter">Игра</label>
+                <select id="player-game-filter">
+                    <option value="csgo">CS2</option>
+                    <option value="lol">League of Legends</option>
+                    <option value="dota2">Dota 2</option>
+                    <option value="valorant">Valorant</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="players-list"></div>
+    </div>
+
+    <!-- Детали команды -->
+    <div id="team-details-page" class="page">
+        <div id="team-details-content"></div>
+    </div>
+
+    <!-- Статистика игрока -->
+    <div id="player-stats-page" class="page">
+        <div id="player-stats-content"></div>
+    </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
